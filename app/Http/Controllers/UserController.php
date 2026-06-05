@@ -12,11 +12,36 @@ use Storage;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::with(['department', 'roles'])
+        $search = $request->get('search');
+        $status = $request->get('status');
+
+        $users = User::with(['department', 'primaryRole'])
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('username', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhereHas('department', function ($dept) use ($search) {
+                            $dept->where('name', 'like', "%{$search}%");
+                        })
+                        ->orWhereHas('primaryRole', function ($role) use ($search) {
+                            $role->where('name', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->when($status, function ($query) use ($status) {
+                $status = strtolower($status);
+
+                if ($status === 'suspended') {
+                    $status = 'suspend';
+                }
+
+                $query->where('status', $status);
+            })
             ->latest()
-            ->paginate(15);
+            ->paginate(15)->withQueryString();;
 
         return view('users.index', compact('users'));
     }
