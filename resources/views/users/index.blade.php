@@ -34,9 +34,9 @@
                             <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>
                                 Active
                             </option>
-                            <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>
+                            {{-- <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>
                                 Inactive
-                            </option>
+                            </option> --}}
                             <option value="suspend" {{ request('status') == 'suspend' ? 'selected' : '' }}>
                                 Suspended
                             </option>

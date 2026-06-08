@@ -29,7 +29,7 @@
                     </li>
 
                     <li class="menu-item">
-                        <a href="calendar.php" class="menu-link">
+                        <a href="{{ route('calendar.index') }}" class="menu-link">
                             <span class="material-symbols-outlined menu-icon">calendar_today</span>
                             <span class="title">Calendar</span>
                         </a>
@@ -82,7 +82,7 @@
                     </li>
 
                      <li class="menu-item">
-                        <a href="javascript:void(0);" class="menu-link">
+                        <a href="{{ route('system-settings.edit') }}" class="menu-link">
                             <span class="material-symbols-outlined menu-icon">settings</span>
                             <span class="title">System Setting</span>
                         </a>

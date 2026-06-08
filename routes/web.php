@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationPageController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -70,7 +72,7 @@ Route::middleware('auth')->group(function () {
 
     // Departments Add
     Route::post('/departments/store-ajax', [OrderController::class, 'storeDepartmentAjax'])
-    ->name('departments.store.ajax');
+        ->name('departments.store.ajax');
 
     // Order Files routes
     Route::post('/orders/{order}/files', [OrderController::class, 'storeFile'])->middleware('check.perm:upload_order_files')->name('orders.files.store');
@@ -121,4 +123,22 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/chat-notifications', [NotificationPageController::class, 'chat'])
         ->name('chat.notifications.index');
+
+    // Calendar routes
+    Route::get('/calendar', [CalendarController::class, 'index'])
+        ->middleware('check.perm:view_order')
+        ->name('calendar.index');
+
+    Route::get('/calendar/events', [CalendarController::class, 'events'])
+        ->middleware('check.perm:view_order')
+        ->name('calendar.events');
+
+    // Settings routes
+    Route::get('/system-settings', [SystemSettingController::class, 'edit'])
+    ->middleware('auth')
+    ->name('system-settings.edit');
+
+Route::post('/system-settings', [SystemSettingController::class, 'update'])
+    ->middleware('auth')
+    ->name('system-settings.update');
 });

@@ -235,27 +235,27 @@ class TwoFactorController extends Controller
     // ]);
 
 
-        // Mail::send([], [], function ($message) use ($user, $otp) {
-        //     $message
-        //         ->to($user->email)
-        //         ->subject(config('app.name') . ' — Your Login OTP')
-        //         ->html("
-        //             <div style='font-family:sans-serif;max-width:480px;margin:auto;padding:32px;'>
-        //                 <h2 style='color:#1e3a6e;margin-bottom:8px;'>Login Verification</h2>
-        //                 <p style='color:#555;margin-bottom:24px;'>
-        //                     Use this code to complete your login.<br>
-        //                     <strong>Expires in 5 minutes.</strong>
-        //                 </p>
-        //                 <div style='background:#f0f4ff;border-radius:12px;padding:24px;text-align:center;margin-bottom:24px;'>
-        //                     <span style='font-size:40px;font-weight:700;letter-spacing:14px;color:#2e7dfa;'>
-        //                         {$otp}
-        //                     </span>
-        //                 </div>
-        //                 <p style='color:#999;font-size:12px;'>
-        //                     If you didn't attempt to login, please secure your account immediately.
-        //                 </p>
-        //             </div>
-        //         ");
-        // });
+        Mail::send([], [], function ($message) use ($user, $otp) {
+            $message
+                ->to($user->email)
+                ->subject(config('app.name') . ' — Your Login OTP')
+                ->html("
+                    <div style='font-family:sans-serif;max-width:480px;margin:auto;padding:32px;'>
+                        <h2 style='color:#1e3a6e;margin-bottom:8px;'>Login Verification</h2>
+                        <p style='color:#555;margin-bottom:24px;'>
+                            Use this code to complete your login.<br>
+                            <strong>Expires in 5 minutes.</strong>
+                        </p>
+                        <div style='background:#f0f4ff;border-radius:12px;padding:24px;text-align:center;margin-bottom:24px;'>
+                            <span style='font-size:40px;font-weight:700;letter-spacing:14px;color:#2e7dfa;'>
+                                {$otp}
+                            </span>
+                        </div>
+                        <p style='color:#999;font-size:12px;'>
+                            If you didn't attempt to login, please secure your account immediately.
+                        </p>
+                    </div>
+                ");
+        });
     }
 }

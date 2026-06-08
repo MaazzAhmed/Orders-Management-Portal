@@ -102,7 +102,7 @@
                                              style="border-bottom: 1px solid #475569; height: 1px; width: 25px;"></span>
                                      </button>
                                  </li>
-                                 <li>
+                                 {{-- <li>
                                      <form class="src-form position-relative">
                                          <input type="text" class="form-control" placeholder="Search here...">
                                          <div
@@ -110,7 +110,7 @@
                                              <span class="material-symbols-outlined">search</span>
                                          </div>
                                      </form>
-                                 </li>
+                                 </li> --}}
                              </ul>
                          </div>
                      </div>
